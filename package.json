@@ -1,0 +1,36 @@
+{
+  "name": "manhattan-freeflight",
+  "version": "0.2.0",
+  "description": "Offline Manhattan free-flight 3D desktop simulator",
+  "main": "main.js",
+  "author": "Local Project",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable",
+    "dist:dir": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3"
+  },
+  "dependencies": {
+    "three": "0.150.1"
+  },
+  "build": {
+    "appId": "com.local.manhattanfreeflight",
+    "productName": "Manhattan Freeflight",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "node_modules/three/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": ["portable"],
+      "artifactName": "Manhattan-Freeflight-${version}-Win64.exe"
+    }
+  }
+}
